@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEN UR • Gen Z Streetwear</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00ffff;
+            --black: #0a0a0a;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .glitch {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--neon-pink);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--neon-pink);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://picsum.photos/id/1015/2000/1200') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            animation: glitch 1s infinite;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-btn {
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            background: transparent;
+            color: white;
+            border: 3px solid var(--neon-pink);
+            cursor: pointer;
+            transition: all 0.4s;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .cta-btn:hover {
+            background: var(--neon-pink);
+            color: black;
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--neon-pink);
+        }
+        
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: #111;
+            border: 2px solid #333;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price {
+            color: var(--neon-pink);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .add-to-cart {
+            margin-top: 1rem;
+            width: 100%;
+            padding: 12px;
+            background: var(--neon-blue);
+            color: black;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .about {
+            background: linear-gradient(135deg, #1a0033, #000);
+        }
+        
+        .genz-vibes {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .vibe-card {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px dashed var(--neon-pink);
+        }
+        
+        footer {
+            background: #000;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 3px solid var(--neon-pink);
+        }
+        
+        .socials a {
+            font-size: 2rem;
+            margin: 0 1rem;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .socials a:hover {
+            color: var(--neon-pink);
+            transform: scale(1.3);
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--neon-pink);
+            color: black;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <header>
+        <nav>
+            <div class="logo glitch">GEN UR</div>
+            <ul class="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#shop">SHOP</a></li>
+                <li><a href="#about">VIBES</a></li>
+                <li><a href="#contact">HIT US UP</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO / HOME -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="glitch">GEN UR</h1>
+            <p>Clothes that slap harder than your FYP</p>
+            <button class="cta-btn" onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">
+                SHOP NOW → 
+            </button>
+        </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop">
+        <h2 style="text-align: center; font-size: 3.5rem; margin-bottom: 3rem; text-transform: uppercase;">
+            NEW DROPS 🔥
+        </h2>
+        
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/id/1015/600/800" alt="Oversized Hoodie">
+                <div class="product-info">
+                    <h3>CHROME HOODIE</h3>
+                    <p style="opacity: 0.7;">Oversized • Black • Limited</p>
+                    <div class="price">$89</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">ADD TO BAG</button>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/id/106/600/800" alt="Cargo Pants">
+                <div class="product-info">
+                    <h3>CARGO PANTS</h3>
+                    <p style="opacity: 0.7;">Utility • Khaki • Street</p>
+                    <div class="price">$65</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">ADD TO BAG</button>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/id/201/600/800" alt="Graphic Tee">
+                <div class="product-info">
+                    <h3>GLITCH CAT TEE</h3>
+                    <p style="opacity: 0.7;">Heavyweight • White • Meme</p>
+                    <div class="price">$45</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">ADD TO BAG</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / VIBES -->
+    <section id="about" class="about">
+        <div class="genz-vibes">
+            <div class="vibe-card">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">WHO WE ARE</h2>
+                <p style="font-size: 1.3rem;">
+                    Born in the group chats. Raised on TikTok. 
+                    We make clothes for people who live in the comments section.
+                </p>
+                <br>
+                <p style="opacity: 0.8;">
+                    No cap. Just drip.
+                </p>
+            </div>
+            <div class="vibe-card">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">THE GEN UR VIBE</h2>
+                <ul style="font-size: 1.3rem; line-height: 2.2;">
+                    <li>✓ Late night thrift flips</li>
+                    <li>✓ Y2K + Cyberpunk</li>
+                    <li>✓ Main character energy</li>
+                    <li>✓ Zero gatekeeping</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background: #111; text-align: center;">
+        <h2 style="font-size: 3rem; margin-bottom: 2rem;">SLIDE INTO OUR DMS</h2>
+        <p style="font-size: 1.4rem; max-width: 600px; margin: 0 auto 3rem;">
+            Questions? Roast us? Want to collab? 
+            We reply faster than your ex texts back.
+        </p>
+        
+        <form style="max-width: 600px; margin: 0 auto;" onsubmit="handleSubmit(event)">
+            <input type="text" placeholder="YOUR @ HANDLE" 
+                   style="width: 100%; padding: 1rem; margin: 0.5rem 0; background: #222; border: 2px solid #ff00ff; color: white; font-size: 1.1rem;">
+            <input type="email" placeholder="EMAIL (for the drip)" 
+                   style="width: 100%; padding: 1rem; margin: 0.5rem 0; background: #222; border: 2px solid #00ffff; color: white; font-size: 1.1rem;">
+            <textarea placeholder="SPILL THE TEA..." rows="5"
+                      style="width: 100%; padding: 1rem; margin: 0.5rem 0; background: #222; border: 2px solid #ff00ff; color: white; font-size: 1.1rem; resize: vertical;"></textarea>
+            <button type="submit" class="cta-btn" style="margin-top: 1rem; width: 100%;">
+                SEND IT
+            </button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="logo" style="font-size: 3rem; margin-bottom: 1rem;">GEN UR</div>
+        <p style="margin-bottom: 2rem; opacity: 0.6;">© 2026 Gen Z Energy Only</p>
+        
+        <div class="socials">
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+        </div>
+        
+        <p style="margin-top: 3rem; font-size: 0.9rem; opacity: 0.5;">
+            Made with 💖 and too much Red Bull
+        </p>
+    </footer>
+
+    <!-- MINI CART -->
+    <div id="cart-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: #111; padding: 2rem; max-width: 500px; width: 90%; border: 3px solid var(--neon-blue);">
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">YOUR BAG 🛍️</h2>
+            <div id="cart-items" style="margin-bottom: 2rem;"></div>
+            <div style="display: flex; justify-content: space-between; font-size: 1.4rem; margin-bottom: 2rem;">
+                <strong>TOTAL</strong>
+                <strong id="cart-total">$0</strong>
+            </div>
+            <button onclick="checkout()" style="width: 100%; padding: 1rem; background: var(--neon-pink); color: black; font-size: 1.2rem; border: none; font-weight: bold;">
+                CHECKOUT (FAKE)
+            </button>
+            <button onclick="toggleCart()" style="width: 100%; margin-top: 1rem; padding: 1rem; background: transparent; border: 2px solid white; color: white;">
+                KEEP SHOPPING
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        
+        function addToCart(btn) {
+            const product = btn.parentElement.querySelector('h3').textContent;
+            const price = parseInt(btn.parentElement.querySelector('.price').textContent.replace('$', ''));
+            
+            cart.push({ product, price });
+            updateCartCount();
+            
+            // Visual feedback
+            btn.textContent = "ADDED 🔥";
+            setTimeout(() => {
+                btn.textContent = "ADD TO BAG";
+            }, 1500);
+        }
+        
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.length;
+        }
+        
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            const itemsContainer = document.getElementById('cart-items');
+            
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'flex';
+                renderCart();
+            }
+        }
+        
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price;
+                const div = document.createElement('div');
+                div.style.cssText = 'display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid #333;';
+                div.innerHTML = `
+                    <span>${item.product}</span>
+                    <span>$${item.price}</span>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('cart-total').textContent = '$' + total;
+        }
+        
+        function checkout() {
+            if (cart.length === 0) return;
+            alert("🎉 Thank you for shopping at GEN UR! (This is a demo — no real money was taken)");
+            cart = [];
+            updateCartCount();
+            toggleCart();
+        }
+        
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert("📨 Message received. We’ll hit you back soon, bestie 💅");
+            e.target.reset();
+        }
+        
+        // Keyboard shortcut (ESC to close cart)
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modal = document.getElementById('cart-modal');
+                if (modal.style.display === 'flex') toggleCart();
+            }
+        });
+        
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('section').forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    section.style.opacity = '1';
+                }
+            });
+        });
+        
+        // Initialize
+        console.log('%cGEN UR loaded 🔥 Gen Z approved', 'color: #ff00ff; font-size: 18px; font-weight: bold;');
+    </script>
+</body>
+</html>
